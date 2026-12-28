@@ -1,98 +1,108 @@
 # UIU Express
 
-Frontend presentation for the UIU Food / Items Delivery Portal. The project uses React, JavaScript, Vite, CSS, Lucide, jsPDF and AutoTable. The browser stores all data. No API key, backend, real payment or university account is required.
+**Campus food and item delivery portal · United International University**
 
-## Run
+UIU Express is a React classroom project that lets you follow one order from a student's cart through the shop queue to delivery. Switch roles in the same browser to see how each person handles the order, how stock changes, and how the app records wallet payments and runner earnings.
 
-For an immediate classroom demo, extract the ZIP and open UIU-Express.html in Chrome or Edge. Enable local storage. For separate tabs and source inspection, use the Vite server below. The hosted copy, local server and HTML file each use separate browser storage.
+## What the portal does
 
-Install Node.js 22.12+ or 24 LTS. In the extracted folder run
+| User | Main actions |
+| --- | --- |
+| Guest | Explore the menu, view shops and student kitchens, and preview sample deliveries. |
+| Student | Search food, save items, place orders, choose pickup or delivery, chat, rate orders and report issues. |
+| Shop Owner | Manage stock and availability, process orders, confirm collections and download sales reports. |
+| Runner | Accept delivery tasks, follow campus routes, update delivery status and view earnings. |
+| Admin | Approve applications, manage shops, answer complaint tickets and review sales and delivery reports. |
 
-    npm ci
-    npm run dev
+## Run the complete website
 
-Open the address Vite prints. For verification and a rebuild run
+1. Extract the **entire ZIP** into one folder.
+2. Keep `Mehedi`, `Miraj`, `Imon`, `Kamini` and `Faysal` beside each other.
+3. Open [Mehedi/index.html](Mehedi/index.html) in Chrome or Edge. Allow browser storage.
+4. Select **Demo roles** in the header to choose a role. Use fictional details throughout the demo.
 
-    npm test
-    npm run build
-    node offline.mjs
-    npm run preview
+The five folders form one website. React, fonts, images, video and PDF tools are bundled. You can open the page directly without installing Node.js, running npm or setting up a database. Connect to the internet for tracker updates and Google Maps.
 
-The editable files are in src. The generated single-file demo includes artwork, fonts, photos and PDF code. Rebuild it after source changes. The hosted build is dist. Keep package-lock.json in Git.
+**Using VS Code?** Open the folder containing all five member folders. If you use Live Server, start it from `Mehedi/index.html` with that parent folder open as the workspace. This lets the server find the other four folders.
 
-## Live walkthrough
+## Try a complete order
 
-1. Choose Demo roles and reset demo data if you have rehearsed already. This clears the browser’s demo records. Open Khan’s Kitchen, then add Chicken Rice Bowl and Milk Tea. Switch to Student. The cart survives. Use wallet, no discount, Library Entrance. Show the ৳180 total and submit.
-2. Close ticket UE-042. Select Student in the header to change to Shop Owner. The default store is Khan’s Kitchen. Open the token, accept, prepare and mark ready.
-3. Switch to Runner and open the same request. Accept and chat with Student. Pick up, start transit and deliver. Earnings increase by ৳15. Runner 2 provides a second view for the assignment test.
-4. Switch to Student. Wallet shows ৳820. Open Orders, rate the shop and runner, then report an issue. Switch to Admin, reply in Tickets, then download a PDF under Reports. Review the response as Student. The admin dashboard also contains seeded sales for other customers.
-5. To show pickup, select Pickup on the homepage. Owners use Confirm collection after marking ready. To show a refund reject a new paid order before accepting.
-6. For student entrepreneurship select Start selling at the bottom of Home. Submit a fictional business, approve it as Admin and select its name in Demo roles. Under Inventory add an item and a future deadline. Switch to Student and open Kitchens. Check stock after ordering.
-7. For live updates use several tabs on the same Vite origin. Keep a different role in each. The tabs share localStorage changes and use sessionStorage for the selected role. Operate one control at a time. This simulation does not guarantee simultaneous multi-client transactions.
+With fresh demo data, the student starts with **৳1,000**. Use the role name in the header to switch views without losing the order.
 
-## Source tour
+| Step | Role | What to do | Expected result |
+| --- | --- | --- | --- |
+| 1 | Student | Open Khan’s Kitchen. Add one Chicken Rice Bowl (৳160) and one Milk Tea (৳20). | The cart contains two items totaling ৳180. |
+| 2 | Student | Choose **Delivery**, **Library Entrance** and **Wallet**. Leave the discount off and select **Place order**. | The first order is `UE-042`. The wallet balance falls to ৳820. |
+| 3 | Shop Owner | Open the order for Khan’s Kitchen. Select **Accept order**, **Start preparing**, then **Mark ready**. | The order appears in the runner’s queue. |
+| 4 | Runner | Select **Accept delivery**, **Picked Up**, then **On the Way**. Try **Track delivery**, then return to the order and select **Delivered** after handover. | The runner earns 15 demo credits. |
+| 5 | Student | Open **Orders**, rate the order and select **Report issue**. | A complaint appears in **Tickets**. |
+| 6 | Admin | Respond in **Tickets**. Open **Reports**, choose the date range and select **Download PDF**. | The student can read the reply. The report includes orders in the selected period. |
 
-- src/main.jsx controls navigation, application state, registration, roles and notifications.
-- src/data.js contains the 12 sellers, local prices, items and time helpers. Reset demo data after changing seed values.
-- src/Market.jsx renders discovery, menus, filters, details and the hero.
-- src/DeliveryFees.jsx opens the delivery fee calculator. src/pricing.js contains the rates.
-- src/Checkout.jsx calculates the visible cart and renders checkout and wallet.
-- src/orders.js validates orders, records transitions, restores stock and posts wallet transactions.
-- src/Tracking.jsx covers queue, runner workflow, chat, ratings and complaints.
-- src/Manage.jsx handles seller applications, inventory, approval and reporting.
-- src/ui.jsx and src/styles.css contain the common controls and responsive styling.
-- tests/orders.mjs exercises transaction rules. docs includes AI history, team planning, sources and viva practice.
+To repeat the example from the beginning, choose **Demo roles → Reset demo data**. This clears the current browser’s demo records, including orders and messages.
 
-## Demo limits
+### Other flows to try
 
-Use fictional input. Student profiles share one demo account, balance and cart. Login, password recovery, access controls, schedules, routes, earnings and ticket handling are simulations. The campus diagram simulates movement from the dispatch time. Photos are saved in the browser with limited space. Keep uploaded files small. Daily reporting uses Dhaka order creation dates. Sales exclude delivery credits. Credit amounts are BDT equivalents. Demo time slots are illustrative and independent of real opening hours. See docs/SOURCES.md and docs/PHOTOS.md for data and image provenance. Confirm image rights before public distribution.
+- **Pickup** — Choose pickup at checkout. After the shop marks the order ready, the owner selects **Confirm collection**. The order skips the runner queue.
+- **Refund** — Cancel a wallet order as Student or reject it as Shop Owner before acceptance. Check that the app restores the balance and stock.
+- **Campus map** — Choose Cafeteria and Main Entrance, then select **Preview walk**. Use **Track → Quick demo** as a guest to watch a sample delivery without changing inventory or earnings.
+- **Student kitchen** — Select **Start selling** on the home page, submit a fictional application and approve it as Admin. Select the new shop in **Demo roles** and add an item under **Inventory**.
 
-## GitHub
+## Team and file guide
 
-Create your own repository. Use a private repository while reviewing third-party image permissions. Initialize the extracted project with git init -b main. Add a remote using your actual GitHub URL. Commit the AI-generated starter once, with accurate attribution. Each contributor should branch, change their own files, explain and test each change, then open a pull request. Record actual commits in docs/CONTRIBUTIONS.md.
+Each folder contains a different part of the same app. The table lists the team's maintenance areas and suggested Git branches.
 
-## Campus map walkthrough
+| Member | Folder and files | Responsibilities | Branch |
+| --- | --- | --- | --- |
+| Md Mehedi Hasan Anik | [Mehedi/](Mehedi/) · `index.html`, `app.js`, `styles.css`, `libraries.js`, `UPDATE.md` | Entry page, navigation, role switching, shared controls, themes and PDF reports | `parts/mehedi` |
+| Md. Mirajul Islam | [Miraj/](Miraj/) · `catalog.js`, `market.js`, `photos.js` | Menu data, prices, food photos, search, cart, checkout and wallet | `parts/miraj` |
+| Irtesum Imon | [Imon/](Imon/) · `shop.js`, `orders.js` | Inventory, order validation, kitchen queue, status changes, refunds and chat | `parts/imon` |
+| Kamini Afsin | [Kamini/](Kamini/) · `admin.js` | Applications, approvals, analytics, ratings and complaint tickets | `parts/kamini` |
+| Faysal Khandokar | [Faysal/](Faysal/) · `routes.js`, `delivery.js`, `video.js` | Campus routes, map views, delivery progress, estimated arrival times and ride video | `parts/faysal` |
 
-On desktop select Campus map in the header. On phones open the navigation menu and choose Campus map. Choose Cafeteria and Main Entrance, then Preview walk. The 12-second demonstration can pause, scrub or replay independently of actual order state. Select Deliver to Main Entrance to use it in checkout. The planner start is illustrative. Real orders always start at the selected shop's saved pickup zone.
+### Where to find the code
 
-Open the order ticket from Orders. When the runner selects On the Way, the marker follows the path using elapsed time from the order history. Open the same order in another role to see its current estimated position. Arriving at the marker does not complete a delivery. The assigned runner confirms handover. Same-stop orders need no walking animation.
-
-The map is a schematic of campus landmarks, not a surveyed floor plan. No GPS coordinates are collected. See src/campus.js for the route network, src/CampusMap.jsx for drawing and playback, and tests/campus.mjs for all 64 combinations.
-
-## Automatic homepage carousel
-
-The sun and moon control changes theme. Its initial setting follows the device preference. The browser remembers the choice under uiu-theme.
-
-The four homepage scenes show the rider, biryani, friends sharing an order and the runner handing over a meal. On the default motion setting each scene lasts eight seconds, then advances automatically. The four bars can also be used to jump to a scene. The first scene plays a muted MP4. Its fallback and the remaining three scenes use local WebP artwork. See src/Experience.jsx and src/experience.css. Reduced motion switches to manual selection. Offscreen playback stops to avoid unnecessary work. These scenes run independently of the tracker.
-
-## Community section
-
-Append #community to the site address to see the student group. The seven classmates and their UIU-style badges in src/students.webp are illustrations, with no real student details. The banner is completely still. The heading and both actions are HTML. Start selling and Join as a runner open the classroom application forms.
-
-The website contains only the silent campus ride and the static images.
-
-## Delivery tracker for Presentation 01
-
-1. While connected to the internet, use Track in the header or the bottom navigation. The link #track opens the illustrated campus view. The link #track-google starts with Google Maps.
-2. As Guest, choose one of three example orders. Press Quick demo for a 23-second run through Placed, Preparing, En route and Delivered. Press Replay trip to run it again. The examples also include a sample chat and receipt.
-3. Switch to Google Maps for a public campus pin. Select Pickup, Runner when assigned, or Drop-off. Open map and Directions launch Google Maps. For the smooth scooter animation, zoom and dotted path, return to Campus route.
-4. For a classroom order, choose delivery in checkout, then Track delivery in the order ticket. Use the same browser and site across role tabs. The demo examples appear when the active role has no eligible deliveries. Pickup orders use the collection flow.
-5. Disconnecting pauses tracker updates and shows the offline state. On reconnection the tracker recalculates progress from elapsed time. The standalone HTML includes the site and media. Online tracking and Google Maps still need an internet connection.
-
-The app requests a Google-hosted map only in the Google view. The public iframe receives a selected approximate coordinate. The app omits names, order IDs, room information and chat text from the URL. Public map links use Google Maps URLs with walking directions. Map availability depends on network access and browser embedding permissions. The Open map link is available if the browser blocks the embed. Indoor campus stops share the academic building pin. Locations around the field and entrance are estimates.
-
-src/DeliveryTracker.jsx handles order choice and connectivity. src/DeliveryMap.jsx draws the schematic and manages Google Maps. src/delivery.js calculates the pin and ETA from the campus route, estimated preparation time and local order timestamps. The runner pin on Google Maps refreshes when moving every 15 seconds, or every 5 seconds in the quick demo, while the page is visible. There is no runner GPS feed or dispatch backend. For classroom orders only the assigned runner confirms delivery. The guest animation cannot update orders, credits or inventory.
-
-### Research used for the tracker
-
-- [Uber Eats order tracking](https://help.uber.com/ubereats/stores/article/check-the-status-of-my-order-?nodeId=14ad371a-cc67-408c-8d62-34bf738dc8c6) informed the order selection and the appearance of the courier marker after assignment.
-- [Google Maps URLs](https://developers.google.com/maps/documentation/urls/get-started) documents the search and walking directions links.
-- [UIU campus overview](https://www.uiu.ac.bd/about-uiu/uiu-campus/), [academic building](https://mapcarta.com/W499850413) and [field](https://mapcarta.com/W612500110) informed the approximate outdoor positions. The illustrative route is for presentation purposes.
+| Feature | File | Search for |
+| --- | --- | --- |
+| Navigation bar, login and role selector | [Mehedi/app.js](Mehedi/app.js) | `function App`, `Demo roles`, `Log in` |
+| Search and menu filters | [Miraj/market.js](Miraj/market.js) | `function matches`, `function Market` |
+| Add to cart | [Miraj/market.js](Miraj/market.js) and [Mehedi/app.js](Mehedi/app.js) | `function Detail` and `function add` |
+| Checkout and payment | [Miraj/market.js](Miraj/market.js) and [Imon/orders.js](Imon/orders.js) | `function Checkout`, `function place`, `function pay` |
+| Order progress | [Imon/shop.js](Imon/shop.js) and [Imon/orders.js](Imon/orders.js) | `function Ticket` and `function transition` |
+| Complaints | [Kamini/admin.js](Kamini/admin.js) | `function Feedback` and `function Tickets` |
+| Delivery tracking | [Faysal/delivery.js](Faysal/delivery.js) and [Faysal/routes.js](Faysal/routes.js) | `function DeliveryTracker` and `function deliveryState` |
 
 ## Delivery fees
 
-Select **Nearby from ৳5** to try a distance or inspect a restaurant. The slider is a calculator only. Checkout uses the saved distance of the selected restaurant.
+Each order uses one shop. Checkout uses the shop’s saved distance. Moving the fee calculator slider only changes the preview.
 
-Canteens and pickups are free. Student kitchens keep their ৳15 rate. The off-campus fee is ৳5 per started kilometre to UIU, capped at ৳25. Select a single outlet per order. The classroom runner earns 15 credits on each completed delivery. Try the Khan’s Kitchen chicken biryani for ৳150 with no added fee. The BFC example costs ৳20 to deliver, and KFC costs ৳25.
+| Order type | Demo delivery fee |
+| --- | --- |
+| Pickup from any shop | Free |
+| Campus canteen | Free |
+| Student kitchen | ৳15 |
+| Nearby restaurant | ৳5 per started kilometre, capped at ৳25 |
 
-Files in public/ are static assets. See docs/SOURCES.md for the restaurant and image references. Use footage cleared for your planned audience before a public commercial release.
+For example, the sample BFC distance of 3.9 km costs ৳20. The runner earns 15 credits per completed delivery, independently of the fee charged to the student.
+
+## Technology and demo limits
+
+- **Frontend** — HTML, CSS, JavaScript and React. The bundled libraries include Lucide icons, Motion, jsPDF and AutoTable.
+- **Browser storage** — `localStorage` holds demo records and the theme. `sessionStorage` keeps the selected role and shop for each tab. Student profiles share one demo cart and wallet.
+- **Multiple tabs** — For a role-by-role demo, open the same local server address in several tabs in one browser profile. Make one change at a time. Opening the HTML file directly and using a local server can produce separate sets of records.
+- **Privacy** — Login, payments, messages and orders are simulations. No university account or real payment is required. Shops receive no orders. Use fictional information and small test images.
+- **Maps** — Runner movement uses elapsed time and estimated routes. The app does not collect live GPS data. Google Maps uses approximate locations, and the assigned runner must confirm delivery.
+
+## Working together on GitHub
+
+Use the [UIUXpress repository](https://github.com/miraj-004/UIUXpress). Keep this README beside the five folders so the relative links work.
+
+1. Start from the latest shared `main` branch. Use your own GitHub account and switch to your assigned branch.
+2. Edit the files for your task. Keep folder names and capitalization unchanged because the entry page loads scripts by relative path.
+3. Run the combined site, test your changes and review the files staged for commit.
+4. Push your branch and open a pull request into `main`. Describe what changed and how you tested it.
+
+The project began with an AI-assisted starter. The folder assignments describe team responsibilities. Use commits and pull requests to document individual changes.
+
+## References
+
+The original project notes cite the [UIU campus overview](https://www.uiu.ac.bd/about-uiu/uiu-campus/), [Google Maps URLs documentation](https://developers.google.com/maps/documentation/urls/get-started) and [Uber Eats order tracking](https://help.uber.com/ubereats/stores/article/check-the-status-of-my-order-?nodeId=14ad371a-cc67-408c-8d62-34bf738dc8c6). Menu prices, walking times and delivery distances are classroom examples. Check media permissions before public distribution.
